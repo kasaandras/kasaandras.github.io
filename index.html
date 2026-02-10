@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>András Kása — AI & Clinical Programming</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sea-deep: #0a2e38;
+            --sea-mid: #0e4a5a;
+            --turquoise: #2ec4b6;
+            --turquoise-light: #5eeadb;
+            --sand: #f5efe6;
+            --sand-warm: #e8dcc8;
+            --sunset: #f4845f;
+            --sunset-gold: #f7b267;
+            --white: #fafaf8;
+            --text-dark: #1a1a1a;
+            --text-muted: #5a6a6e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--sand);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.4s, backdrop-filter 0.4s;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 46, 56, 0.88);
+            backdrop-filter: blur(16px);
+        }
+
+        nav .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--white);
+            letter-spacing: 0.02em;
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            color: rgba(255,255,255,0.75);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 400;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--turquoise-light);
+        }
+
+        /* ── INTRO SECTION ── */
+        .intro {
+            min-height: 100vh;
+            background: linear-gradient(160deg, var(--sea-deep) 0%, var(--sea-mid) 40%, #1a6b6a 70%, #2e8b7a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .intro::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 70% 80%, rgba(244, 132, 95, 0.15) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 20% 30%, rgba(46, 196, 182, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* Animated wave layers */
+        .wave-container {
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            overflow: hidden;
+        }
+
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: -5%;
+            width: 110%;
+            height: 100%;
+        }
+
+        .wave svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .intro-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            max-width: 1100px;
+            width: 90%;
+            gap: 4rem;
+            align-items: center;
+            z-index: 2;
+            padding-top: 4rem;
+        }
+
+        .intro-text {
+            animation: fadeSlideUp 1s ease-out 0.3s both;
+        }
+
+        .intro-greeting {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-weight: 300;
+            font-style: italic;
+            color: var(--turquoise-light);
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.04em;
+        }
+
+        .intro-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.8rem, 5vw, 4.2rem);
+            font-weight: 300;
+            color: var(--white);
+            line-height: 1.1;
+            margin-bottom: 1.2rem;
+        }
+
+        .intro-name strong {
+            font-weight: 600;
+            display: block;
+        }
+
+        .intro-tagline {
+            font-size: 1.05rem;
+            font-weight: 300;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.7;
+            max-width: 420px;
+        }
+
+        .intro-tagline span {
+            color: var(--turquoise-light);
+            font-weight: 500;
+        }
+
+        .intro-photo-wrapper {
+            display: flex;
+            justify-content: center;
+            animation: fadeSlideUp 1s ease-out 0.6s both;
+        }
+
+        .intro-photo {
+            width: 320px;
+            height: 400px;
+            border-radius: 200px 200px 40px 40px;
+            object-fit: cover;
+            object-position: center top;
+            border: 3px solid rgba(46, 196, 182, 0.3);
+            box-shadow:
+                0 30px 60px rgba(0,0,0,0.3),
+                0 0 80px rgba(46, 196, 182, 0.08);
+        }
+
+        /* ── SECTION COMMON ── */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--turquoise);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 300;
+            color: var(--sea-deep);
+            margin-bottom: 2rem;
+            line-height: 1.2;
+        }
+
+        /* ── ABOUT ── */
+        .about {
+            background: var(--sand);
+            position: relative;
+        }
+
+        .about-inner {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .about-text {
+            font-size: 1.08rem;
+            line-height: 1.9;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .about-text strong {
+            color: var(--sea-deep);
+            font-weight: 500;
+        }
+
+        .languages {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .lang-tag {
+            padding: 0.4rem 1.2rem;
+            border-radius: 100px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            border: 1.5px solid var(--turquoise);
+            color: var(--sea-mid);
+            background: rgba(46, 196, 182, 0.06);
+        }
+
+        /* ── EDUCATION ── */
+        .education {
+            background: var(--sea-deep);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .education::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 50% 70% at 80% 20%, rgba(46, 196, 182, 0.06) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .education .section-label {
+            color: var(--turquoise-light);
+        }
+
+        .education .section-title {
+            color: var(--white);
+        }
+
+        .edu-grid {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+        }
+
+        .edu-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(46, 196, 182, 0.15);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .edu-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(46, 196, 182, 0.4);
+        }
+
+        .edu-year {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 300;
+            color: var(--turquoise);
+            margin-bottom: 0.6rem;
+        }
+
+        .edu-degree {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .edu-school {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.5);
+            font-weight: 300;
+            line-height: 1.5;
+        }
+
+        /* ── EXPERIENCE ── */
+        .experience {
+            background: var(--sand);
+        }
+
+        .exp-inner {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .exp-block {
+            display: grid;
+            grid-template-columns: 160px 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .exp-period {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: var(--turquoise);
+            font-weight: 400;
+            padding-top: 0.2rem;
+        }
+
+        .exp-details h3 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: var(--sea-deep);
+            margin-bottom: 0.3rem;
+        }
+
+        .exp-details .exp-company {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            margin-bottom: 1rem;
+        }
+
+        .exp-details p {
+            font-size: 0.98rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .expertise-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 1.5rem;
+        }
+
+        .expertise-tag {
+            padding: 0.35rem 1rem;
+            border-radius: 100px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            background: var(--sea-deep);
+            color: var(--turquoise-light);
+            letter-spacing: 0.02em;
+        }
+
+        /* ── TIMELINE ── */
+        .timeline {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            padding-left: 2px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 152px;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--turquoise), rgba(46,196,182,0.15));
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 140px 1fr;
+            gap: 2rem;
+            padding: 0.9rem 0;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 147px;
+            top: 1.25rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--sand);
+            border: 2.5px solid var(--turquoise);
+            z-index: 1;
+        }
+
+        .tl-date {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            color: var(--turquoise);
+            font-weight: 400;
+            text-align: right;
+            padding-top: 0.15rem;
+        }
+
+        .tl-info {
+            padding-left: 1.2rem;
+        }
+
+        .tl-info h4 {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--sea-deep);
+            margin-bottom: 0.15rem;
+        }
+
+        .tl-info p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        /* ── WHAT'S NEXT ── */
+        .whats-next {
+            background: linear-gradient(135deg, rgba(46,196,182,0.08) 0%, rgba(247,178,103,0.06) 100%);
+            padding: 4rem 2rem;
+        }
+
+        .whats-next-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        .whats-next-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--sea-deep), var(--sea-mid));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .whats-next-icon svg {
+            width: 32px;
+            height: 32px;
+            stroke: var(--turquoise-light);
+            fill: none;
+            stroke-width: 1.5;
+        }
+
+        .whats-next-text h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 400;
+            color: var(--sea-deep);
+            margin-bottom: 0.6rem;
+        }
+
+        .whats-next-text p {
+            font-size: 0.98rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 0;
+            }
+            .timeline-item {
+                grid-template-columns: 1fr;
+                padding-left: 1.5rem;
+            }
+            .timeline-item::before {
+                left: -5px;
+            }
+            .tl-date {
+                text-align: left;
+                font-size: 0.9rem;
+            }
+            .tl-info {
+                padding-left: 0;
+            }
+            .whats-next-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* ── PUBLICATIONS ── */
+        .publications {
+            background: linear-gradient(170deg, var(--sea-mid) 0%, var(--sea-deep) 100%);
+            position: relative;
+        }
+
+        .publications .section-label {
+            color: var(--sunset-gold);
+        }
+
+        .publications .section-title {
+            color: var(--white);
+        }
+
+        .pub-grid {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            gap: 1.2rem;
+        }
+
+        .pub-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+            padding: 1.8rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        .pub-card:hover {
+            background: rgba(255,255,255,0.07);
+            border-color: rgba(46, 196, 182, 0.3);
+        }
+
+        .pub-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(46, 196, 182, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .pub-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: var(--turquoise-light);
+            fill: none;
+            stroke-width: 1.5;
+        }
+
+        .pub-info h4 {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--white);
+            margin-bottom: 0.3rem;
+            line-height: 1.4;
+        }
+
+        .pub-venue {
+            font-size: 0.82rem;
+            color: rgba(255,255,255,0.45);
+            font-weight: 300;
+        }
+
+        /* ── GIVING BACK ── */
+        .giving-back {
+            background: var(--sand);
+            position: relative;
+        }
+
+        .giving-inner {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .giving-content {
+            background: linear-gradient(135deg, rgba(46,196,182,0.06) 0%, rgba(244,132,95,0.04) 100%);
+            border: 1px solid rgba(46,196,182,0.15);
+            border-radius: 24px;
+            padding: 3rem;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .giving-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--turquoise), var(--sunset));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .giving-icon svg {
+            width: 32px;
+            height: 32px;
+            fill: var(--white);
+        }
+
+        .giving-text h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 400;
+            color: var(--sea-deep);
+            margin-bottom: 0.6rem;
+        }
+
+        .giving-text p {
+            font-size: 0.98rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        /* ── CONTACT ── */
+        .contact {
+            background: var(--sea-deep);
+            text-align: center;
+            padding: 5rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -20%;
+            width: 140%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, rgba(46,196,182,0.05) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .contact .section-label {
+            color: var(--turquoise-light);
+        }
+
+        .contact .section-title {
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .contact-subtitle {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.5);
+            font-weight: 300;
+            margin-bottom: 3rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 0.9rem 1.8rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 100px;
+            text-decoration: none;
+            color: var(--white);
+            font-size: 0.9rem;
+            font-weight: 400;
+            transition: all 0.3s;
+        }
+
+        .contact-link:hover {
+            background: rgba(46,196,182,0.12);
+            border-color: var(--turquoise);
+            transform: translateY(-2px);
+        }
+
+        .contact-link svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--turquoise-light);
+            fill: none;
+            stroke-width: 1.5;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--sea-deep);
+            border-top: 1px solid rgba(255,255,255,0.06);
+            text-align: center;
+            padding: 2rem;
+        }
+
+        footer p {
+            font-size: 0.78rem;
+            color: rgba(255,255,255,0.3);
+            font-weight: 300;
+        }
+
+        /* ── ANIMATIONS ── */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── MOBILE NAV ── */
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--white);
+            margin: 5px 0;
+            transition: all 0.3s;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: block;
+                z-index: 101;
+            }
+
+            .nav-toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+            .nav-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+            .nav-toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -5px);
+            }
+
+            nav ul {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: rgba(10, 46, 56, 0.96);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 2.5rem;
+                transition: right 0.4s ease;
+            }
+
+            nav ul.open {
+                right: 0;
+            }
+
+            nav ul li a {
+                font-size: 1rem;
+            }
+
+            .intro-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2.5rem;
+                padding-top: 6rem;
+            }
+
+            .intro-tagline {
+                margin: 0 auto;
+            }
+
+            .intro-photo {
+                width: 240px;
+                height: 300px;
+            }
+
+            .intro-content {
+                direction: ltr;
+            }
+
+            .intro-photo-wrapper {
+                order: -1;
+            }
+
+            .edu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .exp-block {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+
+            .giving-content {
+                flex-direction: column;
+                text-align: center;
+                padding: 2rem;
+            }
+
+            .contact-links {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+    <a href="#" class="logo">AK</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+    </button>
+    <ul id="navMenu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#giving-back">Giving Back</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- INTRO -->
+<section class="intro">
+    <div class="intro-content">
+        <div class="intro-text">
+            <p class="intro-greeting">Hello, I'm</p>
+            <h1 class="intro-name">
+                András
+                <strong>Kása</strong>
+            </h1>
+            <p class="intro-tagline">
+                From pharmaceutical data science to <span>applied AI research</span> —
+                14+ years of clinical programming, infrastructure, and a passion
+                for building tools that matter.
+            </p>
+        </div>
+        <div class="intro-photo-wrapper">
+            <img src="image.png" alt="András Kása" class="intro-photo">
+        </div>
+    </div>
+    <div class="wave-container">
+        <div class="wave">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path d="M0,60 C360,120 720,0 1080,60 C1260,90 1380,70 1440,80 L1440,120 L0,120 Z" fill="var(--sand)" opacity="0.6"/>
+                <path d="M0,80 C300,40 600,100 900,60 C1100,30 1300,80 1440,60 L1440,120 L0,120 Z" fill="var(--sand)" opacity="0.8"/>
+                <path d="M0,90 C240,110 480,70 720,90 C960,110 1200,75 1440,95 L1440,120 L0,120 Z" fill="var(--sand)"/>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <div class="about-inner">
+        <p class="section-label reveal">About</p>
+        <h2 class="section-title reveal">The story so far</h2>
+        <p class="about-text reveal">
+            Born in <strong>Hungary</strong>, educated in mathematics, and shaped by years of living and working across
+            <strong>Austria</strong>, <strong>Poland</strong>, <strong>Germany</strong>, and now <strong>Spain</strong> — my career has been a journey of connecting
+            disciplines and cultures. With 14+ years in pharmaceutical data science, I've recently been transitioning
+            toward <strong>applied AI research</strong>. I previously led data programming and infrastructure
+            efforts across clinical trials, and in recent years my focus has shifted toward building
+            AI-powered tools, developing synthetic data solutions, and automating workflows.
+        </p>
+        <p class="about-text reveal" style="margin-top: 1rem;">
+            Outside of work, you'll find me running, cycling, reading, traveling, cooking,
+            or learning a new language — five and counting.
+        </p>
+        <div class="languages reveal">
+            <span class="lang-tag">🇭🇺 Hungarian</span>
+            <span class="lang-tag">🇩🇪 German</span>
+            <span class="lang-tag">🇬🇧 English</span>
+            <span class="lang-tag">🇪🇸 Spanish</span>
+            <span class="lang-tag">🇵🇱 Polish</span>
+        </div>
+    </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="education" id="education">
+    <div style="max-width:900px; margin:0 auto;">
+        <p class="section-label reveal">Education</p>
+        <h2 class="section-title reveal">From pure math to artificial intelligence</h2>
+        <div class="edu-grid">
+            <div class="edu-card reveal">
+                <div class="edu-year">2008</div>
+                <div class="edu-degree">Applied Mathematics</div>
+                <div class="edu-school">University of Debrecen, Hungary</div>
+            </div>
+            <div class="edu-card reveal">
+                <div class="edu-year">2026</div>
+                <div class="edu-degree">MSc Computer Science — Artificial Intelligence</div>
+                <div class="edu-school">UPC / UB / URV, Barcelona, Spain</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+    <div class="exp-inner">
+        <p class="section-label reveal">Experience</p>
+        <h2 class="section-title reveal">Career timeline</h2>
+        
+        <div class="timeline">
+            <div class="timeline-item reveal">
+                <div class="tl-date">2025 — Present</div>
+                <div class="tl-info">
+                    <h4>Senior Principal Programmer</h4>
+                    <p>UCB Biopharma — Gavà, Spain</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="tl-date">2023 — 2025</div>
+                <div class="tl-info">
+                    <h4>Senior Principal Statistical Programmer</h4>
+                    <p>UCB Biopharma — Monheim am Rhein, Germany</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="tl-date">2019 — 2023</div>
+                <div class="tl-info">
+                    <h4>Principal Statistical Programmer</h4>
+                    <p>UCB Biopharma — Monheim am Rhein, Germany</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="tl-date">2016 — 2019</div>
+                <div class="tl-info">
+                    <h4>Senior Statistical Programmer</h4>
+                    <p>Grünenthal GmbH — Aachen, Germany</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="tl-date">2014 — 2016</div>
+                <div class="tl-info">
+                    <h4>Statistical Programmer II</h4>
+                    <p>Quintiles Inc. — Warsaw, Poland</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="tl-date">2014</div>
+                <div class="tl-info">
+                    <h4>Statistical Programmer</h4>
+                    <p>Accelsiors CRO — Budapest, Hungary</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="tl-date">2013</div>
+                <div class="tl-info">
+                    <h4>Statistical Programmer</h4>
+                    <p>Baxter Innovations GmbH — Vienna, Austria</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="tl-date">2011 — 2013</div>
+                <div class="tl-info">
+                    <h4>Associate Biostatistician</h4>
+                    <p>Accelsiors CRO — Budapest, Hungary</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="tl-date">2008 — 2011</div>
+                <div class="tl-info">
+                    <h4>Statistician</h4>
+                    <p>Education Authority — Budapest, Hungary</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="expertise-tags reveal" style="margin-top: 2.5rem;">
+            <span class="expertise-tag">SAS</span>
+            <span class="expertise-tag">Python</span>
+            <span class="expertise-tag">R</span>
+            <span class="expertise-tag">SPSS</span>
+            <span class="expertise-tag">CDISC / SDTM / ADaM</span>
+            <span class="expertise-tag">Machine Learning</span>
+            <span class="expertise-tag">Computer Vision</span>
+        </div>
+    </div>
+</section>
+
+<!-- WHAT'S NEXT -->
+<section class="whats-next" id="whats-next">
+    <div class="whats-next-inner reveal">
+        <div class="whats-next-icon">
+            <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <div class="whats-next-text">
+            <h3>What's next</h3>
+            <p>
+                With my AI master's degree wrapping up this semester, I'm expanding into building
+                <strong style="color: var(--sea-deep);">AI-powered web and mobile applications</strong> —
+                combining deep pharma & data science experience with modern application development
+                to create tools that make a real difference.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section class="publications" id="publications">
+    <div style="max-width:900px; margin:0 auto;">
+        <p class="section-label reveal">Publications</p>
+        <h2 class="section-title reveal">PHUSE Conference Papers</h2>
+        <div class="pub-grid">
+            <div class="pub-card reveal">
+                <div class="pub-icon">
+                    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </div>
+                <div class="pub-info">
+                    <h4>From Breaking Bad to Breaking Data: Unlocking TFL PDFs</h4>
+                    <span class="pub-venue">PHUSE 2025 — Frankfurt</span>
+                </div>
+            </div>
+            <div class="pub-card reveal">
+                <div class="pub-icon">
+                    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </div>
+                <div class="pub-info">
+                    <h4>Data Validity Frame Concept</h4>
+                    <span class="pub-venue">PHUSE</span>
+                </div>
+            </div>
+            <div class="pub-card reveal">
+                <div class="pub-icon">
+                    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </div>
+                <div class="pub-info">
+                    <h4>How Can Python Be Used in Clinical Trials?</h4>
+                    <span class="pub-venue">PHUSE</span>
+                </div>
+            </div>
+            <div class="pub-card reveal">
+                <div class="pub-icon">
+                    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </div>
+                <div class="pub-info">
+                    <h4>POS_PP03 — Delivery Verification Tool</h4>
+                    <span class="pub-venue">PHUSE EU 2021</span>
+                </div>
+            </div>
+            <div class="pub-card reveal">
+                <div class="pub-icon">
+                    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </div>
+                <div class="pub-info">
+                    <h4>SDTM/ADaM Dataset Checking Tool</h4>
+                    <span class="pub-venue">PHUSE 2018</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GIVING BACK -->
+<section class="giving-back" id="giving-back">
+    <div class="giving-inner">
+        <p class="section-label reveal">Giving Back</p>
+        <h2 class="section-title reveal">Beyond the code</h2>
+        <div class="giving-content reveal">
+            <div class="giving-icon">
+                <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <div class="giving-text">
+                <h3>Supporting children in Mali & Rwanda</h3>
+                <p>
+                    I volunteer for an NGO focused on educational sponsorships for children,
+                    developing data management systems that help track and support the impact
+                    of these programs across communities.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <p class="section-label reveal">Contact</p>
+    <h2 class="section-title reveal">Let's connect</h2>
+    <p class="contact-subtitle reveal">Feel free to reach out — I'm always open to interesting conversations.</p>
+    <div class="contact-links reveal">
+        <a href="mailto:kasaandras@gmail.com" class="contact-link">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            kasaandras@gmail.com
+        </a>
+        <a href="https://github.com/kasaandras/" target="_blank" class="contact-link">
+            <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            GitHub
+        </a>
+        <a href="http://linkedin.com/in/andr%C3%A1s-k%C3%A1sa-981026208" target="_blank" class="contact-link">
+            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            LinkedIn
+        </a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 András Kása. Built with curiosity and a cup of coffee.</p>
+</footer>
+
+<script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Mobile nav toggle
+    const navToggle = document.getElementById('navToggle');
+    const navMenu = document.getElementById('navMenu');
+    navToggle.addEventListener('click', () => {
+        navToggle.classList.toggle('active');
+        navMenu.classList.toggle('open');
+    });
+
+    navMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            navToggle.classList.remove('active');
+            navMenu.classList.remove('open');
+        });
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => {
+                    entry.target.classList.add('visible');
+                }, i * 80);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+
+    reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
